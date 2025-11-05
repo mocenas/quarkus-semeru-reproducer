@@ -27,33 +27,4 @@ public class HelloResource {
     public Hello getJson() {
         return new Hello("hello");
     }
-
-    @GET
-    @Path("/foo/{something-with-dash:[A-Z0-9]{4}}")
-    public Response doSomething(@PathParam("something-with-dash") String param) {
-        return Response.noContent().build();
-    }
-
-    @GET
-    @Path("/no-content-length")
-    public Response hello() {
-        return Response.ok("hello").header("Transfer-Encoding", "chunked").build();
-    }
-
-    public record Data(String data) {
-    }
-
-    @GET
-    @Path("short-record-response")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response shortRecordInResponseClass() {
-        return Response.ok().entity(new Data("ok")).build();
-    }
-
-    @GET
-    @Path("short-record")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Data shortRecordReturnedDirectly() {
-        return new Data("ok");
-    }
 }
